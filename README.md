@@ -1,153 +1,98 @@
-# OmniRoute AI — Multilingual Customer Complaint Router & Triage Console
+# OmniRoute AI — E-Commerce Multilingual Complaint Triage Platform
 
-> **90-Minute Hackathon MVP Deliverable**  
-> AI handles ambiguity; deterministic business logic controls department routing.
-
----
-
-## 🌟 Executive Summary
-
-OmniRoute AI is a resilient, multilingual support-triage console that eliminates the triage bottleneck for global customer service teams.
-
-### The Problem
-Support teams receive complaints in multiple languages (**English, Hindi, Spanish**), but their internal resolution queues are divided by department (**Finance, Technical Support, Security & Access, General Support**). Tickets sit unrouted until human agents manually translate and triage them.
-
-### The Solution
-1. **Detects Language** (English, Hindi, Spanish, or Unsupported fallback)
-2. **Translates to English** for standardized internal processing
-3. **Classifies Issue Category** and assigns urgency **Priority**
-4. **Applies Deterministic Routing Rules** (maps category to department queue without LLM hallucination)
-5. **Guarantees 100% Resilience** via Three-Tier fallback (Gemini Live → Cached Mocks → Safe Harbor Manual Review)
+> **Live Multilingual Triage • Dynamic Priority & SLA Reasoning • 6 Specialized E-Commerce Desks**  
+> Ready for 1-Click Deployment on **Vercel** & Local Execution.
 
 ---
 
-## 🚀 Quick Start (< 2 minutes)
+## 🌟 Features Overview
 
-### Prerequisites
-- Python 3.9+ (tested on Python 3.13)
-- Node.js 18+ (tested on Node 20)
-- (Optional) Google Gemini API key from [Google AI Studio](https://aistudio.google.com/)
+- 🏠 **Interactive Home Page**: Interactive pipeline visualizer, live stats, and quick complaint ingestion test bar.
+- 🏢 **Departments Directory**: Full operational directory of all 6 resolution desks with SLA targets, protocols, and 1-click simulations.
+- ⚡ **Live Triage Console**: Real-time complaint routing with language translation, priority reasoning, and audit streams.
+- 📊 **Analytics Monitor**: Real-time telemetry on SLA adherence, priority distribution, and multilingual ingestion mix.
+- 🛡️ **Three-Tier Fallback Resilience**: 100% uptime guarantee (Gemini Live ➔ Pre-Cached Mock ➔ Heuristic Safe Harbor).
 
-### 1. Run Everything (One-Click)
+---
 
-On Windows:
-```cmd
-run.bat
+## 🚀 Deploy to Vercel (Step-by-Step)
+
+This project is pre-configured with [`vercel.json`](file:///c:/Users/gilla/OneDrive/Desktop/byteforce/vercel.json), Python serverless functions in [`api/index.py`](file:///c:/Users/gilla/OneDrive/Desktop/byteforce/api/index.py), and Vite static build in [`frontend/`](file:///c:/Users/gilla/OneDrive/Desktop/byteforce/frontend/).
+
+### Method 1: Deploy via Vercel Web Dashboard (Recommended)
+
+1. **Push this repository to GitHub**:
+   ```bash
+   git remote add origin https://github.com/<your-username>/<your-repo-name>.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+2. **Import to Vercel**:
+   - Go to [https://vercel.com/new](https://vercel.com/new).
+   - Select your GitHub repository.
+
+3. **Configure Environment Variables**:
+   - In the **Environment Variables** section, add:
+     - `GEMINI_API_KEY`: Your Gemini API key from [Google AI Studio](https://aistudio.google.com/) (Optional; defaults to Tier-2 mock cache if omitted).
+
+4. **Click Deploy**:
+   - Vercel will automatically build the React frontend and deploy the Python serverless API functions to `/api/...`.
+
+---
+
+### Method 2: Deploy via Vercel CLI
+
+Run the following command in the project root:
+
+```bash
+npx vercel
 ```
-or with PowerShell:
+
+1. Select your Vercel account / scope.
+2. Confirm project settings (press Enter for defaults).
+3. To deploy to production:
+   ```bash
+   npx vercel --prod
+   ```
+4. Set your `GEMINI_API_KEY` secret:
+   ```bash
+   npx vercel env add GEMINI_API_KEY
+   ```
+
+---
+
+## 💻 Local Quick Start
+
+### 1-Click Starter (Windows)
+Double-click `run.bat` or run:
 ```powershell
 .\start.ps1
 ```
 
----
-
-### 2. Manual Step-by-Step Setup
-
-#### Backend Setup
+### Manual Run
 ```bash
+# Terminal 1: Backend
 cd backend
-# (Optional) Add your Gemini API key in backend/.env
-# GEMINI_API_KEY=AIzaSy...
-pip install -r requirements.txt
 python app.py
-```
-*Backend runs on `http://127.0.0.1:5000`*
 
-#### Frontend Setup
-```bash
+# Terminal 2: Frontend
 cd frontend
 npm install
 npm run dev
 ```
-*Frontend runs on `http://localhost:5173`*
+
+Open browser at `http://localhost:5173`.
 
 ---
 
-## 🎯 4 Golden Demo Test Cases (< 2.5 Minutes)
+## 🏢 The 6 E-Commerce Desks
 
-| Test Case | Customer Complaint Input | Detected Language | Translated Output | Category | Department Queue | Priority |
-|---|---|---|---|---|---|---|
-| **1. Hindi Billing** | `मेरा पैसा दो बार कट गया है।` | **Hindi** 🇮🇳 | *"My payment was deducted twice."* | Billing & Payments | **Finance Team** | **High** |
-| **2. Spanish Tech** | `Mi aplicación se cierra cuando intento subir un archivo.` | **Spanish** 🇪🇸 | *"My application crashes when uploading a file."* | Technical Support | **Tech Support Queue** | **Medium** |
-| **3. English Security** | `I cannot log into my account and password reset is not working.` | **English** 🇬🇧 | *(Original preserved)* | Account & Security | **Security & Access** | **High** |
-| **4. Unsupported Language** | `我无法登录我的账户。` *(Chinese)* | **Unsupported** ⚠️ | *"I cannot log into my account."* | General Inquiry | **Manual Review** | **Medium** |
-
----
-
-## 🛡️ Three-Tier Resilience Architecture
-
-```
-                       ┌─────────────────────────────┐
-                       │  Incoming Customer Request  │
-                       └──────────────┬──────────────┘
-                                      │
-                         ┌────────────▼────────────┐
-                         │ Tier 1: Gemini Live API │
-                         └─────┬──────────────┬────┘
-                    Success    │              │ Failure / Rate-limit / Offline
-                               ▼              ▼
-                        [Valid Output]  ┌──────────────────────────────┐
-                               │        │ Tier 2: Pre-Cached Mocks     │
-                               │        └──────┬────────────────┬──────┘
-                               │          Hit  │                │ Miss
-                               │               ▼                ▼
-                               │        [Mock Result]  ┌──────────────────────┐
-                               │               │       │ Tier 3: Heuristic    │
-                               │               │       │ Fallback             │
-                               │               │       └──────────┬───────────┘
-                               ▼               ▼                  ▼
-                         ┌──────────────────────────────────────────────┐
-                         │   Deterministic Business Routing Engine      │
-                         │   • Billing ➔ Finance Team                   │
-                         │   • Tech ➔ Tech Support Queue                │
-                         │   • Security ➔ Security & Access             │
-                         │   • General ➔ General Support                │
-                         │   • Low Confidence / Unsupported ➔ Manual    │
-                         └──────────────────────────────────────────────┘
-```
-
----
-
-## 🎙️ 60-Second Judge Pitch
-
-> *"Customer support teams receive complaints in different languages, but their queues are organized by internal departments. That creates a translation and triage bottleneck.*  
-> *OmniRoute AI solves that in one step. A customer complaint comes in, our AI detects the language, translates it to English, identifies the complaint category and priority, and our routing rules place it into the correct support queue.*  
-> *We support English, Hindi, and Spanish, with a Manual Review path for unsupported or uncertain cases. The important architectural choice is that **AI handles understanding, while deterministic business rules control the final department assignment**.*  
-> *That makes the prototype fast to build, easy to audit, and ready to connect to real support systems later."*
->
-> **Closing:** *"We are not replacing the support team; we are eliminating the time between receiving a complaint and getting it to the right team."*
-
----
-
-## 📁 Repository Structure
-
-```
-omniroute-ai/
-├── backend/
-│   ├── app.py                 # Flask server, /api/route-complaint, /api/health
-│   ├── mock_responses.py      # 8 pre-cached golden mock responses + fuzzy normalizer
-│   ├── requirements.txt       # Dependencies (Flask, CORS, Google GenAI SDK)
-│   ├── .env.example           # Environment template
-│   └── .env                   # Local configuration
-├── frontend/
-│   ├── index.html             # Typography & viewport settings
-│   ├── package.json           # React, Vite, Tailwind CSS, Lucide icons
-│   ├── vite.config.ts         # Proxy config to port 5000
-│   ├── tailwind.config.js     # Glassmorphic themes & glow tokens
-│   └── src/
-│       ├── types.ts           # Shared TypeScript interfaces
-│       ├── api.ts             # Backend client with error resilience
-│       ├── components/
-│       │   ├── Header.tsx            # Navigation, engine status, pitch modal trigger
-│       │   ├── QueueBoard.tsx        # 5 live department queues with load distribution
-│       │   ├── SampleButtons.tsx     # 1-click test cases with autofill & instant route
-│       │   ├── ComplaintForm.tsx     # Clean textarea with keyboard shortcut support
-│       │   ├── ResultCard.tsx        # Live translation diff, category & confidence meter
-│       │   ├── HistoryLog.tsx        # Processed triage audit stream & search
-│       │   └── ArchDiagramModal.tsx  # 60s pitch & system architecture viewer
-│       ├── App.tsx            # Main application layout & state management
-│       └── main.tsx           # React bootstrap entrypoint
-├── README.md                  # Project documentation & pitch
-├── run.bat                    # Windows 1-click starter
-└── start.ps1                  # PowerShell 1-click starter
-```
+| Resolution Desk | SLA Target | Key Responsibilities |
+|---|---|---|
+| 💳 **Payments & Refunds Desk** | `< 1 Hour` (P1) | Failed checkout debits, duplicate charges, delayed refunds |
+| 🚚 **Logistics & Delivery Cell** | `< 4 Hours` (P2) | Missing delivered parcels, courier delays, tracking issues |
+| 📦 **Returns & Quality Assurance** | `< 4 Hours` (P2) | Shattered screens, unboxed damaged goods, size exchanges |
+| 🛡️ **Trust, Safety & Security** | `< 30 Minutes` (P1) | Unauthorized transactions, OTP compromise, fraud risk |
+| 🛍️ **Customer Care & Shopping Assist** | `< 24 Hours` (P4) | Product specifications, international warranties, coupons |
+| ⚠️ **Escalation Cell & Manual Review** | `< 2 Hours` (Safe Harbor) | Unsupported languages, low confidence (< 65%), VIP claims |
